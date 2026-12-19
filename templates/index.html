@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Flashcard</title>
+    <style>
+        body { font-family: "Segoe UI", Arial; text-align: center; margin: 0; padding: 30px 12px; min-height: 100vh; box-sizing: border-box; background: linear-gradient(135deg, #667eea, #000000); }
+        .khung { max-width: 420px; margin: auto; padding: 24px; background: white; border-radius: 24px; box-shadow: 0 10px 30px #0004; }
+        h2 { color: #6d28d9; margin-top: 0; }
+        .card { display: block; margin: 15px 0; padding: 65px 10px; border-radius: 18px; font-size: 32px; font-weight: bold; color: white; text-decoration: none; background: linear-gradient(135deg, #4f46e5, #06b6d4); box-shadow: 0 6px 16px #0003; }
+        .card.mat-sau { background: linear-gradient(135deg, #f97316, #ec4899); }
+        .nut, button { display: inline-block; margin: 5px; padding: 10px 20px; border: 0; border-radius: 30px; font-size: 15px; font-weight: bold; color: white; background: #7c3aed; text-decoration: none; cursor: pointer; }
+        button { background: #10b981; }
+        .nut:hover, button:hover { opacity: 0.85; }
+        input { width: 100%; box-sizing: border-box; margin: 5px 0; padding: 12px; border: 2px solid #ddd6fe; border-radius: 12px; font-size: 15px; }
+        input:focus { border-color: #7c3aed; outline: none; }
+        form { margin-top: 20px; }
+        button.xoa { background: #ef4444; }
+    </style>
+</head>
+<body>
+<div class="khung">
+    <h2>📚 Flashcard của tôi</h2>
+    {% if tu %}
+        <p>Thẻ {{ vi_tri + 1 }} / {{ tong }}</p>
+        <a class="card {{ 'mat-sau' if lat else '' }}" href="/?vi_tri={{ vi_tri }}&lat={{ 0 if lat else 1 }}">
+            {{ tu.viet if lat else tu.anh }}
+        </a>
+        <a class="nut" href="/?vi_tri={{ (vi_tri - 1) % tong }}">⬅ Trước</a>
+        <a class="nut" href="/?vi_tri={{ (vi_tri + 1) % tong }}">Sau ➡</a>
+        <form method="post" action="/xoa/{{ vi_tri }}">
+            <button class="xoa">🗑 Xóa từ này</button>
+        </form>
+    {% else %}
+        <p>Chưa có thẻ nào. Hãy thêm từ mới.</p>
+    {% endif %}
+
+    <form method="post" action="/them">
+        <input name="anh" placeholder="Tiếng Anh" required>
+        <input name="viet" placeholder="Tiếng Việt" required>
+        <button>+ Thêm từ</button>
+    </form>
+</div>
+</body>
+</html>
